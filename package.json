@@ -7,12 +7,12 @@
 	"main": "src/index.js",
 	"scripts": {
 		"start": "node src/index.js",
-		"build": "mkdir -p dist/uv dist/epoxy dist/baremux && cp -r node_modules/@titaniumnetwork-dev/ultraviolet/dist/* dist/uv/ && cp -r node_modules/@mercuryworkshop/epoxy-transport/dist/* dist/epoxy/ && cp -r node_modules/@mercuryworkshop/bare-mux/dist/* dist/baremux/ && cp -r public/* dist/",
+		"build": "mkdir -p dist/uv dist/libcurl dist/baremux && cp -r node_modules/@titaniumnetwork-dev/ultraviolet/dist/* dist/uv/ && cp -r node_modules/@mercuryworkshop/libcurl-transport/dist/* dist/libcurl/ && cp -r node_modules/@mercuryworkshop/bare-mux/dist/* dist/baremux/ && cp -r public/* dist/",
 		"format": "prettier --write ."
 	},
 	"dependencies": {
 		"@mercuryworkshop/bare-mux": "^2.1.8",
-		"@mercuryworkshop/epoxy-transport": "^2.1.28",
+		"@mercuryworkshop/libcurl-transport": "^1.5.0",
 		"@titaniumnetwork-dev/ultraviolet": "^3.2.10",
 		"express": "^5.2.1",
 		"wisp-server-node": "^1.1.7",
