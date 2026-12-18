@@ -1,13 +1,9 @@
-const CDN_BASE = ["https:/", "cdn.jsdelivr.net", "npm", "@mercuryworkshop", "scramjet@latest", "dist"].join("/");
-importScripts(CDN_BASE + "/scramjet.all.js");
+importScripts("/uv/uv.bundle.js");
+importScripts("/uv/uv.config.js");
+importScripts(__uv$config.sw || "/uv/uv.sw.js");
 
-const { ScramjetServiceWorker } = $scramjetLoadWorker();
-const scramjet = new ScramjetServiceWorker();
+const uv = new UVServiceWorker();
 
 self.addEventListener("fetch", (event) => {
-	event.respondWith((async () => {
-		await scramjet.loadConfig();
-		if (scramjet.route(event)) return await scramjet.fetch(event);
-		return await fetch(event.request);
-	})());
+  event.respondWith(uv.fetch(event));
 });
