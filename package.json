@@ -7,7 +7,7 @@
 	"main": "src/index.js",
 	"scripts": {
 		"start": "node src/index.js",
-		"build": "mkdir -p dist/uv dist/epoxy dist/baremux && cp -r public/* dist/ && cp -r node_modules/@titaniumnetwork-dev/ultraviolet/dist/* dist/uv/ && cp -r node_modules/@mercuryworkshop/epoxy-transport/dist/* dist/epoxy/ && cp -r node_modules/@mercuryworkshop/bare-mux/dist/* dist/baremux/",
+		"build": "mkdir -p dist/uv dist/epoxy dist/baremux && cp -r node_modules/@titaniumnetwork-dev/ultraviolet/dist/* dist/uv/ && cp -r node_modules/@mercuryworkshop/epoxy-transport/dist/* dist/epoxy/ && cp -r node_modules/@mercuryworkshop/bare-mux/dist/* dist/baremux/ && cp -r public/* dist/",
 		"format": "prettier --write ."
 	},
 	"dependencies": {
