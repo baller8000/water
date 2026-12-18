@@ -1,7 +1,6 @@
 "use strict";
 const form = document.getElementById("sj-form");
 const address = document.getElementById("sj-address");
-const searchEngine = document.getElementById("sj-search-engine");
 const error = document.getElementById("sj-error");
 const errorCode = document.getElementById("sj-error-code");
 
@@ -30,8 +29,11 @@ form.addEventListener("submit", async (event) => {
 		throw err;
 	}
 
-	const url = search(address.value, searchEngine.value);
-	let wispUrl = "wss://wisp." + "mercurywork.shop/";
+	const ddgTemplate = "https://duckduckgo" + ".com/?q=%s";
+	const url = search(address.value, ddgTemplate);
+
+	// Primary public Wisp server (if this one times out in F12 Console, swap to "wss://wisp." + "rhw.one/")
+	let wispUrl = "wss://anura" + ".pro/";
 
 	if ((await connection.getTransport()) !== "/libcurl/index.mjs") {
 		await connection.setTransport("/libcurl/index.mjs", [
@@ -41,7 +43,8 @@ form.addEventListener("submit", async (event) => {
 
 	const frame = scramjet.createFrame();
 	frame.frame.id = "sj-frame";
-	frame.frame.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;border:none;z-index:9999;background:#fff;";
+	frame.frame.style.cssText =
+		"position:fixed;top:0;left:0;width:100%;height:100%;border:none;z-index:9999;background:#fff;";
 	document.body.appendChild(frame.frame);
 	frame.go(url);
 });
