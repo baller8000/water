@@ -1,12 +1,13 @@
 {
-	"name": "scramjet-fast",
-	"version": "1.0.0",
-	"type": "module",
-	"scripts": {
-		"build": "mkdir -p dist/epoxy dist/baremux && cp -r node_modules/@mercuryworkshop/epoxy-transport/dist/* dist/epoxy/ && cp -r node_modules/@mercuryworkshop/bare-mux/dist/* dist/baremux/ && cp -r public/* dist/"
-	},
-	"dependencies": {
-		"@mercuryworkshop/bare-mux": "^2.1.8",
-		"@mercuryworkshop/epoxy-transport": "^2.1.28"
-	}
+  "name": "water",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "mkdir -p public/uv public/baremux public/epoxy && cp node_modules/@titaniumnetwork-dev/ultraviolet/dist/uv.bundle.js node_modules/@titaniumnetwork-dev/ultraviolet/dist/uv.sw.js node_modules/@titaniumnetwork-dev/ultraviolet/dist/uv.handler.js node_modules/@titaniumnetwork-dev/ultraviolet/dist/uv.client.js public/uv/ && cp -r node_modules/@mercuryworkshop/bare-mux/dist/* public/baremux/ && cp -r node_modules/@mercuryworkshop/epoxy-transport/dist/* public/epoxy/"
+  },
+  "dependencies": {
+    "@mercuryworkshop/bare-mux": "^2.1.9",
+    "@mercuryworkshop/epoxy-transport": "^2.1.29",
+    "@titaniumnetwork-dev/ultraviolet": "^3.2.7"
+  }
 }
