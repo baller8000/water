@@ -1,13 +1,13 @@
 {
-	"name": "scramjet-static",
+	"name": "scramjet-fast",
 	"version": "1.0.0",
 	"type": "module",
 	"scripts": {
-		"build": "mkdir -p dist/scram dist/libcurl dist/baremux && cp -r node_modules/@mercuryworkshop/scramjet/dist/* dist/scram/ && cp -r node_modules/@mercuryworkshop/libcurl-transport/dist/* dist/libcurl/ && cp -r node_modules/@mercuryworkshop/bare-mux/dist/* dist/baremux/ && cp -r public/* dist/"
+		"build": "mkdir -p dist/scram dist/epoxy dist/baremux && cp -r node_modules/@mercuryworkshop/scramjet/dist/* dist/scram/ && cp -r node_modules/@mercuryworkshop/epoxy-transport/dist/* dist/epoxy/ && cp -r node_modules/@mercuryworkshop/bare-mux/dist/* dist/baremux/ && cp -r public/* dist/"
 	},
 	"dependencies": {
 		"@mercuryworkshop/bare-mux": "^2.1.8",
-		"@mercuryworkshop/libcurl-transport": "^1.5.0",
+		"@mercuryworkshop/epoxy-transport": "^2.1.28",
 		"@mercuryworkshop/scramjet": "^2.0.0-alpha"
 	}
 }
