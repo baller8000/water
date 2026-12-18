@@ -1,27 +1,42 @@
 <!doctype html>
 <html>
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
-		<title>Scramjet</title>
-		<script src="/scram/scramjet.all.js"></script>
-		<script src="/baremux/index.js"></script>
-		<link rel="stylesheet" href="index.css" />
-		<script src="register-sw.js" defer></script>
-		<script src="search.js" defer></script>
-		<script src="index.js" defer></script>
-	</head>
-	<body>
-		<div class="flex-center logo-wrapper header-center">
-			<h1>Scramjet</h1>
-		</div>
-		<form id="sj-form" class="flex-center">
-			<input id="sj-search-engine" value="https://duckduckgo.com" type="hidden" />
-			<input id="sj-address" type="text" placeholder="Search the web freely" />
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>New Tab</title>
+	<script src="/scram/scramjet.all.js"></script>
+	<script src="/baremux/index.js"></script>
+	<style>
+		* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+		body { background: #111216; color: #e4e6eb; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+		#bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #1a1c23; border-bottom: 1px solid #2a2d37; }
+		button { background: #262934; color: #e4e6eb; border: none; border-radius: 6px; padding: 7px 11px; cursor: pointer; font-size: 14px; }
+		button:hover { background: #343846; }
+		#sj-form { flex: 1; display: flex; }
+		#sj-address { width: 100%; padding: 8px 14px; border-radius: 8px; border: 1px solid #2e323e; background: #111216; color: #fff; font-size: 14px; outline: none; }
+		#sj-address:focus { border-color: #5865f2; }
+		#status { font-size: 12px; color: #9ca3af; white-space: nowrap; }
+		#home { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+		#home h1 { font-size: 28px; font-weight: 600; color: #fff; }
+		#frame-wrap { flex: 1; display: none; position: relative; }
+		iframe { width: 100%; height: 100%; border: none; background: #fff; }
+	</style>
+</head>
+<body>
+	<div id="bar">
+		<button type="button" id="btn-back" title="Back">&#8592;</button>
+		<button type="button" id="btn-fwd" title="Forward">&#8594;</button>
+		<button type="button" id="btn-reload" title="Reload">&#8635;</button>
+		<form id="sj-form">
+			<input id="sj-address" type="text" placeholder="Search DuckDuckGo or enter a URL..." autocomplete="off" />
 		</form>
-		<div class="desc left-margin">
-			<p id="sj-error"></p>
-			<pre id="sj-error-code"></pre>
-		</div>
-	</body>
+		<span id="status">Ready</span>
+	</div>
+	<div id="home">
+		<h1>Search Freely</h1>
+		<p style="color:#9ca3af;font-size:14px;">Type a search or URL in the bar above</p>
+	</div>
+	<div id="frame-wrap"></div>
+	<script src="/index.js"></script>
+</body>
 </html>
