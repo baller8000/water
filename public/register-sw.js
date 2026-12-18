@@ -1,9 +1,8 @@
 "use strict";
-const stockSW = "/sw.js";
 
 async function registerSW() {
-	if (!navigator.serviceWorker) {
-		throw new Error("Service workers are not supported in this browser.");
-	}
-	await navigator.serviceWorker.register(stockSW);
+  if (!navigator.serviceWorker) {
+    throw new Error("Your browser doesn't support service workers.");
+  }
+  await navigator.serviceWorker.register("/sw.js", { scope: "/" });
 }
