@@ -1,4 +1,6 @@
-importScripts("/scram/scramjet.all.js");
+const CDN_BASE = ["https:/", "cdn.jsdelivr.net", "npm", "@mercuryworkshop", "scramjet@latest", "dist"].join("/");
+importScripts(CDN_BASE + "/scramjet.all.js");
+
 const { ScramjetServiceWorker } = $scramjetLoadWorker();
 const scramjet = new ScramjetServiceWorker();
 
