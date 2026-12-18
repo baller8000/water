@@ -1,11 +1,11 @@
 "use strict";
 const form = document.getElementById("sj-form");
 const address = document.getElementById("sj-address");
-const error = document.getElementById("sj-error");
-const errorCode = document.getElementById("sj-error-code");
+const statusEl = document.getElementById("status");
+const homeEl = document.getElementById("home");
+const frameWrap = document.getElementById("frame-wrap");
 
 const { ScramjetController } = $scramjetLoadController();
-
 const scramjet = new ScramjetController({
 	files: {
 		wasm: "/scram/scramjet.wasm.wasm",
@@ -13,38 +13,69 @@ const scramjet = new ScramjetController({
 		sync: "/scram/scramjet.sync.js",
 	},
 });
-
 scramjet.init();
 
 const connection = new BareMux.BareMuxConnection("/baremux/worker.js");
+let activeFrame = null;
 
-form.addEventListener("submit", async (event) => {
-	event.preventDefault();
+function formatInput(input) {
+	const trimmed = input.trim();
+	if (/^https?:\/\//i.test(trimmed)) return trimmed;
+	if (!trimmed.includes(" ") && trimmed.includes(".")) return "https://" + trimmed;
+	return "https://duckduckgo" + ".com/?q=" + encodeURIComponent(trimmed);
+}
+
+async function pickWorkingWisp() {
+	const servers = [
+		"wss://anura" + ".pro/",
+		"wss://wisp." + "mercurywork.shop/",
+		"wss://wisp." + "rhw.one/",
+		"wss://nebulaproxy" + ".io/wisp/"
+	];
+	for (const url of servers) {
+		const ok = await new Promise((resolve) => {
+			try {
+				const ws = new WebSocket(url);
+				const t = setTimeout(() => { ws.close(); resolve(false); }, 2500);
+				ws.onopen = () => { clearTimeout(t); ws.close(); resolve(true); };
+				ws.onerror = () => { clearTimeout(t); resolve(false); };
+			} catch { resolve(false); }
+		});
+		if (ok) return url;
+	}
+	return servers[0];
+}
+
+form.addEventListener("submit", async (e) => {
+	e.preventDefault();
+	if (!address.value.trim()) return;
 
 	try {
-		await registerSW();
+		statusEl.textContent = "Starting worker...";
+		await navigator.serviceWorker.register("/sw.js");
+		await navigator.serviceWorker.ready;
+
+		statusEl.textContent = "Connecting Wisp...";
+		const wispUrl = await pickWorkingWisp();
+		await connection.setTransport("/epoxy/index.mjs", [{ wisp: wispUrl }]);
+
+		const target = formatInput(address.value);
+		statusEl.textContent = "Loading...";
+
+		if (!activeFrame) {
+			activeFrame = scramjet.createFrame();
+			frameWrap.appendChild(activeFrame.frame);
+			homeEl.style.display = "none";
+			frameWrap.style.display = "block";
+		}
+		activeFrame.go(target);
+		statusEl.textContent = "Connected";
 	} catch (err) {
-		error.textContent = "Failed to register service worker.";
-		errorCode.textContent = err.toString();
-		throw err;
+		statusEl.textContent = "Error: " + err.message;
+		console.error(err);
 	}
-
-	const ddgTemplate = "https://duckduckgo" + ".com/?q=%s";
-	const url = search(address.value, ddgTemplate);
-
-	// Primary public Wisp server (if this one times out in F12 Console, swap to "wss://wisp." + "rhw.one/")
-	let wispUrl = "wss://anura" + ".pro/";
-
-	if ((await connection.getTransport()) !== "/libcurl/index.mjs") {
-		await connection.setTransport("/libcurl/index.mjs", [
-			{ websocket: wispUrl },
-		]);
-	}
-
-	const frame = scramjet.createFrame();
-	frame.frame.id = "sj-frame";
-	frame.frame.style.cssText =
-		"position:fixed;top:0;left:0;width:100%;height:100%;border:none;z-index:9999;background:#fff;";
-	document.body.appendChild(frame.frame);
-	frame.go(url);
 });
+
+document.getElementById("btn-back").onclick = () => activeFrame && activeFrame.back();
+document.getElementById("btn-fwd").onclick = () => activeFrame && activeFrame.forward();
+document.getElementById("btn-reload").onclick = () => activeFrame && activeFrame.reload();
