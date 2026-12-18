@@ -4,16 +4,15 @@
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<title>New Tab</title>
-	<script src="/baremux/index.js"></script>
 	<style>
 		* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
 		body { background: #111216; color: #e4e6eb; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
 		#bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #1a1c23; border-bottom: 1px solid #2a2d37; }
 		button { background: #262934; color: #e4e6eb; border: none; border-radius: 6px; padding: 7px 11px; cursor: pointer; font-size: 14px; }
 		button:hover { background: #343846; }
-		#sj-form { flex: 1; display: flex; }
-		#sj-address { width: 100%; padding: 8px 14px; border-radius: 8px; border: 1px solid #2e323e; background: #111216; color: #fff; font-size: 14px; outline: none; }
-		#sj-address:focus { border-color: #5865f2; }
+		#uv-form { flex: 1; display: flex; }
+		#uv-address { width: 100%; padding: 8px 14px; border-radius: 8px; border: 1px solid #2e323e; background: #111216; color: #fff; font-size: 14px; outline: none; }
+		#uv-address:focus { border-color: #5865f2; }
 		#status { font-size: 12px; color: #9ca3af; white-space: nowrap; }
 		#home { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
 		#home h1 { font-size: 28px; font-weight: 600; color: #fff; }
@@ -26,8 +25,8 @@
 		<button type="button" id="btn-back" title="Back">&#8592;</button>
 		<button type="button" id="btn-fwd" title="Forward">&#8594;</button>
 		<button type="button" id="btn-reload" title="Reload">&#8635;</button>
-		<form id="sj-form">
-			<input id="sj-address" type="text" placeholder="Search DuckDuckGo or enter a URL..." autocomplete="off" />
+		<form id="uv-form">
+			<input id="uv-address" type="text" placeholder="Search DuckDuckGo or enter a URL..." autocomplete="off" />
 		</form>
 		<span id="status">Ready</span>
 	</div>
@@ -36,6 +35,11 @@
 		<p style="color:#9ca3af;font-size:14px;">Type a search or URL in the bar above</p>
 	</div>
 	<div id="frame-wrap"></div>
+
+	<script src="/baremux/index.js"></script>
+	<script src="/uv/uv.bundle.js"></script>
+	<script src="/uv/uv.config.js"></script>
+	<script src="/register-sw.js"></script>
 	<script src="/index.js"></script>
 </body>
 </html>
