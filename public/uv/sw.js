@@ -1,14 +1,14 @@
-importScripts("/uv/uv.bundle.js");
-importScripts("/uv/uv.config.js");
-importScripts(__uv$config.sw || "/uv/uv.sw.js");
+importScripts("/scram/scramjet.all.js");
 
-const uv = new UVServiceWorker();
+const { ScramjetServiceWorker } = $scramjetLoadWorker();
+const scramjet = new ScramjetServiceWorker();
 
 self.addEventListener("fetch", (event) => {
 	event.respondWith(
 		(async () => {
-			if (uv.route(event)) {
-				return await uv.fetch(event);
+			await scramjet.loadConfig();
+			if (scramjet.route(event)) {
+				return await scramjet.fetch(event);
 			}
 			return await fetch(event.request);
 		})()
