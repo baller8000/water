@@ -1,26 +1,13 @@
 {
-	"name": "@titaniumnetwork-dev/ultraviolet-app",
-	"version": "1.0.2",
-	"description": "The official deployment repository for Ultraviolet, a sophisticated web proxy",
-	"license": "GPL-3.0-only",
+	"name": "scramjet-static",
+	"version": "1.0.0",
 	"type": "module",
-	"main": "src/index.js",
 	"scripts": {
-		"start": "node src/index.js",
-		"build": "mkdir -p dist/uv dist/libcurl dist/baremux && cp -r node_modules/@titaniumnetwork-dev/ultraviolet/dist/* dist/uv/ && cp -r node_modules/@mercuryworkshop/libcurl-transport/dist/* dist/libcurl/ && cp -r node_modules/@mercuryworkshop/bare-mux/dist/* dist/baremux/ && cp -r public/* dist/",
-		"format": "prettier --write ."
+		"build": "mkdir -p dist/scram dist/libcurl dist/baremux && cp -r node_modules/@mercuryworkshop/scramjet/dist/* dist/scram/ && cp -r node_modules/@mercuryworkshop/libcurl-transport/dist/* dist/libcurl/ && cp -r node_modules/@mercuryworkshop/bare-mux/dist/* dist/baremux/ && cp -r public/* dist/"
 	},
 	"dependencies": {
 		"@mercuryworkshop/bare-mux": "^2.1.8",
 		"@mercuryworkshop/libcurl-transport": "^1.5.0",
-		"@titaniumnetwork-dev/ultraviolet": "^3.2.10",
-		"express": "^5.2.1",
-		"wisp-server-node": "^1.1.7",
-		"ws": "^8.19.0"
-	},
-	"devDependencies": {
-		"eslint": "^9.39.2",
-		"prettier": "^3.7.4"
-	},
-	"packageManager": "pnpm@10.28.0"
+		"@mercuryworkshop/scramjet": "^2.0.0-alpha"
+	}
 }
