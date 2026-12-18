@@ -70,7 +70,7 @@ form.addEventListener("submit", async (e) => {
 		}
 
 		statusEl.textContent = "Starting worker...";
-		await navigator.serviceWorker.register("/sw.js");
+		await navigator.serviceWorker.register("/uv/sw.js", { scope: "/" });
 		await navigator.serviceWorker.ready;
 
 		statusEl.textContent = "Connecting Wisp...";
