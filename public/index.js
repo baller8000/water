@@ -44,7 +44,7 @@ form.addEventListener("submit", async (e) => {
 	try {
 		if (!scramjet) {
 			if (typeof $scramjetLoadController !== "function") {
-				throw new Error("scramjet.all.js failed to load");
+				throw new Error("scramjet.all.js not loaded yet — wait for Cloudflare deploy");
 			}
 			const { ScramjetController } = $scramjetLoadController();
 			scramjet = new ScramjetController({
