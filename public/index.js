@@ -5,9 +5,21 @@ const statusEl = document.getElementById("status");
 const homeEl = document.getElementById("home");
 const frameWrap = document.getElementById("frame-wrap");
 
+const CDN_BASE = ["https:/", "cdn.jsdelivr.net", "npm", "@mercuryworkshop", "scramjet@latest", "dist"].join("/");
+
 let scramjet = null;
 let connection = null;
 let activeFrame = null;
+
+function loadScript(src) {
+	return new Promise((resolve, reject) => {
+		const s = document.createElement("script");
+		s.src = src;
+		s.onload = resolve;
+		s.onerror = () => reject(new Error("Failed to load " + src));
+		document.head.appendChild(s);
+	});
+}
 
 function formatInput(input) {
 	const trimmed = input.trim();
@@ -43,15 +55,14 @@ form.addEventListener("submit", async (e) => {
 
 	try {
 		if (!scramjet) {
-			if (typeof $scramjetLoadController !== "function") {
-				throw new Error("scramjet.all.js not loaded yet — wait for Cloudflare deploy");
-			}
+			statusEl.textContent = "Loading Scramjet...";
+			await loadScript(CDN_BASE + "/scramjet.all.js");
 			const { ScramjetController } = $scramjetLoadController();
 			scramjet = new ScramjetController({
 				files: {
-					wasm: "/scram/scramjet.wasm.wasm",
-					all: "/scram/scramjet.all.js",
-					sync: "/scram/scramjet.sync.js",
+					wasm: CDN_BASE + "/scramjet.wasm.wasm",
+					all: CDN_BASE + "/scramjet.all.js",
+					sync: CDN_BASE + "/scramjet.sync.js",
 				},
 			});
 			scramjet.init();
